@@ -1,5 +1,5 @@
 # Keep these exclusions when the player is checked out on its own.
-/node_modules/
+node_modules/
 /dist/
 /public/jsspeccy/
 .env

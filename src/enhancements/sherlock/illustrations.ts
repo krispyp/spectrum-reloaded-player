@@ -81,17 +81,21 @@ export function pictureReader(){
   }
 }
 
-export async function prepareSherlock(){
-  const images=new Map<string,HTMLImageElement>()
-  await Promise.all(Object.keys(pictures).flatMap(id=>["png","webp"].map(async ext=>{
+export function prepareSherlock(){
+  return prepareIllustrations()
+}
+
+// A comparison host can supply a second set. Normal play loads only Enhanced.
+export async function prepareIllustrations(alternate?:ReadonlyMap<number,HTMLImageElement>){
+  const images=new Map<number,HTMLImageElement>()
+  await Promise.all(Object.keys(pictures).map(async id=>{
     const image=new Image()
-    const key=id+"."+ext
-    image.src="/art/sherlock/"+key
+    image.src="/art/sherlock/"+id+".png"
     try{
       await image.decode()
-      images.set(key,image)
+      images.set(Number(id),image)
     }catch{ /* Keep the source visible if this one illustration is unavailable. */ }
-  })))
+  }))
   return (source:HTMLCanvasElement,layer:HTMLCanvasElement)=>{
     const out=layer.getContext("2d")!
     const smooth=smoothFrame(out)
@@ -118,7 +122,7 @@ export async function prepareSherlock(){
         }
         const {id,height}=read(image,bytes[roomIndex])
         const modern=mode==="Modern"
-        const art=id && images.get(id+(modern?".webp":".png"))
+        const art=id && (modern?alternate:images)?.get(id)
         const key=id+"/"+height
         if(art && key!==last){
           const s=modern?4:2

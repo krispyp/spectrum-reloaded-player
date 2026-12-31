@@ -43,6 +43,8 @@ Run `npm run test:unit` and `npm run build` after setup. Use `npm run preview` t
 
 Start with the [example presentation](examples/signal-peak/index.ts), then see [how to register a release](docs/enhancements.md#connect-a-real-tape) and [how to test a contribution](CONTRIBUTING.md).
 
+See [artwork and audio credits](ASSETS.md) for the source sheets and optional tools to regenerate the Sherlock illustrations and Buck Rogers landscape. Normal builds use the finished images.
+
 ## Licence and credits
 
 Copyright © 2026 [krispyp](https://github.com/krispyp). You may use, modify and redistribute the Player code under the [GNU General Public License version 3 only](LICENSE.txt) (`GPL-3.0-only`). This includes the enhancement framework, game-specific code, build scripts and Signal Peak example code. The software comes without warranty.

@@ -8,7 +8,7 @@ import { pictures } from "./src/enhancements/sherlock/bands"
 const assets = [
   "notices.txt", "enhancements.svg",
   ...baseFiles.map(name => "jsspeccy/" + name),
-  ...Object.keys(pictures).flatMap(id => ["png","webp"].map(ext => `art/sherlock/${id}.${ext}`))
+  ...Object.keys(pictures).map(id => `art/sherlock/${id}.png`)
 ]
 
 export function playerRuntime(): PluginOption[] {
