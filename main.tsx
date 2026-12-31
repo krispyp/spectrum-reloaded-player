@@ -46,7 +46,7 @@ function PlayerApp() {
 
   return <main className="loader">
     <section>
-      <div className="cassette" aria-hidden="true"><i/><i/></div>
+      <img className="player-logo" src="/spectrum.svg" alt="" width="104" height="104"/>
       <h1>Spectrum Reloaded <span>Player</span></h1>
       <p>Choose a ZX Spectrum tape from your device. Matching games start with enhancements automatically.</p>
       <input hidden ref={picker} type="file" accept=".tap,.tzx,.zip" onChange={event=>{

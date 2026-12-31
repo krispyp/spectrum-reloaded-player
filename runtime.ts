@@ -6,7 +6,7 @@ import { pictures } from "./src/enhancements/sherlock/bands"
 
 // Both builds serve only these player assets plus the three generated emulator files.
 const assets = [
-  "notices.txt", "enhancements.svg",
+  "notices.txt", "enhancements.svg", "spectrum.svg",
   ...baseFiles.map(name => "jsspeccy/" + name),
   ...Object.keys(pictures).map(id => `art/sherlock/${id}.png`)
 ]

@@ -5,3 +5,4 @@ vendor/jsspeccy/** -text
 /index.html text eol=lf
 /public/enhancements.svg text eol=lf
 /public/notices.txt text eol=lf
+/public/spectrum.svg text eol=lf

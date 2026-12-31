@@ -1,4 +1,4 @@
-# Spectrum Reloaded Player
+# <img src="public/spectrum.svg" width="36" height="36" alt="" align="absmiddle"> Spectrum Reloaded Player
 
 Play ZX Spectrum tapes in a browser and switch between the original display and new artwork while the same program keeps running. The player uses JSSpeccy 3.2 for 48K and 128K emulation. Your tape stays on your device.
 
