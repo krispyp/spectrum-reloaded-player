@@ -1,6 +1,21 @@
 # Artwork and audio
 
-Spectrum Reloaded enhancements by [krispyp](https://github.com/krispyp). The [GPLv3-only licence](LICENSE.txt) covers the Player code, including the drawing and packaging code. Original games, firmware and third-party material retain their own rights. No separate permission to reuse game art, characters, recordings or other media is asserted here. See [third-party notices](public/notices.txt) and [emulator credits](EMULATOR.md).
+Spectrum Reloaded enhancements by [krispyp](https://github.com/krispyp). The [GPLv3-only licence](LICENSE.txt) covers the Player code, including drawing, audio and packaging code. See [third-party notices](public/notices.txt) and [emulator credits](EMULATOR.md).
+
+## Reusing artwork and recordings
+
+Copyright © 2026 krispyp. I license my original contributions to the files listed below under [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/) (CC BY 4.0). This grant covers only rights I hold. It grants no rights in underlying games, characters, third-party artwork, compositions or firmware. Other files and branding are outside this grant.
+
+| Folder | Covered files |
+| --- | --- |
+| [Buck Rogers](src/enhancements/buck-rogers/) | `landscape.png`, `jupiter.mp3`, `launch.mp3`, `mars.mp3`, `uranus.mp3` |
+| [Manic Miner](src/enhancements/manic-miner/) | `miner-title.png` |
+| [Sherlock Enhanced illustrations](public/art/sherlock/) | `5.png`, `6.png`, `11.png`, `12.png`, `54.png`, `61.png`, `62.png`, `71.png`, `74.png`, `88.png`, `89.png`, `92.png`, `95.png` |
+| [Sherlock source sheets](tools/artwork/sherlock/) | `country-retro.png`, `hall-retro.png`, `rooms-retro.png`, `town-retro.png` |
+
+You may share and adapt the licensed contributions, including commercially. Credit krispyp, link to the source and licence, retain applicable notices and indicate any changes. For example, for a cropped landscape you could write
+
+> Landscape from Spectrum Reloaded Player © 2026 [krispyp](https://github.com/krispyp/spectrum-reloaded-player), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Cropped.
 
 ## Game credits
 

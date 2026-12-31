@@ -51,4 +51,4 @@ Copyright © 2026 [krispyp](https://github.com/krispyp). You may use, modify and
 
 JSSpeccy 3.2 is by Matt Westcott and is licensed under [GPLv3](vendor/jsspeccy/COPYING). See [emulator changes and rebuild instructions](EMULATOR.md) and [third-party notices](public/notices.txt).
 
-The code licence grants no separate rights to third-party games, firmware, artwork or recordings. Redistribution of enhancement assets is still under review.
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) applies only to original contributions by krispyp explicitly listed under that licence in [ASSETS.md](ASSETS.md). See that file for attribution and exclusions. No rights to underlying games, characters, firmware or third-party material are granted by this media licence.
