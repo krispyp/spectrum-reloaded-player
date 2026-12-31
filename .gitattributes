@@ -1,0 +1,2 @@
+# Preserve upstream bytes, including source-map inputs, on every checkout.
+vendor/jsspeccy/** -text

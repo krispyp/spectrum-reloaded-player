@@ -1,0 +1,151 @@
+.player.wide>div { width:min(100%,calc((100dvh - 196px)*4/3),1030px); min-width:min(100%,590px) }
+.player.wide:has(.extras)>div { width:min(100%,calc((100dvh - 244px)*4/3),1030px) }
+.player .bar { gap:6px }
+.player .bar>button { padding:10px; gap:6px }
+.player .bar>button[data-active=true] { color:#54efb4 }
+.options label { display:flex; align-items:center; gap:10px; justify-content:space-between; font-weight:bold; margin:14px 0 }
+.options label select,.options .pad-button,.options .border-control { flex:none; min-width:0; width:56%; margin:0; font-size:14px }
+.options .border-control { display:flex; align-items:center; justify-content:flex-start; min-height:24px; cursor:pointer }
+.options .feature-settings label { display:grid; grid-template-columns:minmax(0,1fr) 56%; cursor:pointer; min-height:24px }
+.options input[type=checkbox] { justify-self:start; cursor:pointer }
+.options .dialog-footer button { padding:12px }
+.reload-game { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; font-size:14px; margin:12px 0 }
+.reload-game span { flex:1 1 220px; line-height:1.4; text-wrap:balance }
+.bar .reload-game button { padding:9px 12px; gap:6px; font-size:14px }
+.options .settings-heading { display:flex; flex-wrap:wrap; align-items:center; gap:6px 16px }
+.settings-heading span { display:inline-flex; align-items:center; gap:6px; font:bold 14px Arial; color:#ffda63; letter-spacing:0 }
+.feature-settings { border-block:1px solid #ffffff25; margin:14px 0 }
+.options .feature-settings summary { color:#ffda63; font:bold 15px Arial; cursor:pointer; padding:12px 0 }
+.options .feature-settings label { font-size:14px; font-weight:normal; margin:6px 0 12px }
+.library .options p { font-size:14px; margin:6px 0 12px; color:#c5c3de }
+.options .dialog-footer button:disabled { opacity:.5; cursor:default }
+@media(max-width:440px){
+  .options .compatibility-model { flex-direction:column; align-items:stretch }
+  .options .compatibility-model select { width:100% }
+}
+@media(max-width:400px){
+  .library .options .dialog-footer button { padding:9px 6px; min-width:0; font-size:12px }
+  .options label { font-size:14px }
+}
+.extras { display:flex; align-items:center; gap:10px; flex-wrap:wrap; padding:10px 14px }
+.extras>small { color:#edeaff; display:flex; align-items:center; gap:10px; margin-right:auto; font-size:11px }
+.extras>small:before { content:""; width:24px; height:20px; background:url('/enhancements.svg') center/100% no-repeat }
+.extras>button { margin:0; padding:9px 10px; gap:8px; font-size:14px; box-shadow:none; color:#fff9ef }
+
+.extras>button[data-active=true] { color:#54efb4 }
+.extras [role=switch] span { width:30px; padding:3px; background:#717190; border-radius:10px }
+.extras [role=switch] span:before { content:""; display:block; width:12px; height:12px; border-radius:50%; background:#101127 }
+.extras [aria-checked=true] span { background:#54efb4 }
+.extras [aria-checked=true] span:before { transform:translateX(12px) }
+.extras button:disabled { opacity:.55 }
+.console-frame {
+  border-radius:10px;
+  overflow:clip;
+  box-shadow:0 0 0 1px #515475,0 8px 32px #03051955;
+}
+.console-frame .bar,.console-frame .extras { background:#11142c }
+.console-frame :is(.bar,.extras)>button { background:transparent; border:0; box-shadow:none }
+.console-frame :is(.bar,.extras)>button:enabled:is(:hover,:focus-visible) { background:#292e50 }
+.console-frame :is(.bar,.extras)>button:focus-visible { outline:2px solid #ffda63; outline-offset:-2px }
+.display:fullscreen { --reserve:74px; overflow:auto; justify-content:safe center }
+.display:fullscreen:has(.extras) { --reserve:134px }
+.display:fullscreen:has(>p) { --messages:64px }
+.display:fullscreen .console-frame {
+  --play-width:max(160px,calc((100dvh - var(--reserve) - var(--messages,0px)) * 4 / 3));
+  flex:none;
+  width:min(98vw,max(380px,var(--play-width)));
+}
+.display:fullscreen .console-frame { background:black }
+.display:fullscreen .demo-stage { width:min(100%,var(--play-width)); margin:auto }
+.display:fullscreen .hint { margin:6px auto; font-size:12px }
+.player .extras dialog[aria-label="Manual"] h2 { margin-top:10px }
+@media(max-width:1100px){
+  .player .bar>button { padding:9px 7px; font-size:12px }
+}
+@media(max-width:800px){
+  .player.wide>div { width:100% }
+  .player .bar { gap:5px }
+  .player .bar>button { padding:10px 8px; font-size:13px }
+}
+@media(max-width:1050px),(max-height:580px){
+  .extras { padding:7px 4px; gap:5px; justify-content:center }
+  .extras>small { font-size:0; gap:0; margin:0; letter-spacing:0 }
+  .extras>button { font-size:12px; padding:8px 6px; gap:4px }
+}
+@media(max-width:410px){
+  .player .bar>button { padding:9px 6px; font-size:12px }
+}
+@media(max-height:580px){
+  .display:fullscreen .extras { padding:3px }
+  .display:fullscreen:has(.extras) { --reserve:108px }
+}
+
+
+@media(min-width:801px){
+  .player:not(.wide)>div { width:min(60vw,max(585px,calc((100dvh - 264px)*4/3)),880px) }
+}
+.player .bar { padding:7px }
+.player .bar>.eject { margin-right:0 }
+.player .bar>.restart { margin-right:auto }
+.live-sound { display:flex; align-items:center; gap:3px; padding-left:8px; color:#ffda63; border:1px solid #625977; border-radius:6px; background:#101029 }
+.live-sound select { color:#fff; background:#101029; border:0; padding:8px 1px; font:bold 13px Arial; border-radius:6px }
+@container (max-width: 710px) {
+  .player .bar:has(.live-sound)>button.secondary:is(.tools-button,.settings-button,.expand) { font-size:0; gap:0; min-width:36px; justify-content:center }
+}
+@container (max-width: 510px) {
+  .player .bar:has(.live-sound)>button.secondary:is(.restart,.pause,.eject) { font-size:0; gap:0; min-width:34px; justify-content:center }
+}
+@container (max-width: 320px) {
+  .live-sound svg { display:none }
+  .live-sound { padding-left:0 }
+}
+.console-frame :is(.bar,.extras) { container-type:inline-size }
+.console-frame .extras>button.cheats { position:relative; margin-left:6px }
+.extras>.cheats:before { content:""; position:absolute; left:-6px; height:18px; border-left:1px solid #515475 }
+.player .bar dialog.options { width:min(94%,510px) }
+.player .bar .options p { margin:6px 0 12px; font-size:14px }
+.player aside section,.extras dialog section { padding:0 }
+.player aside section h3 { margin:20px 0 6px; font-size:17px }
+.player aside section p { margin:0 0 14px; font-size:15px }
+@media(max-width:510px){
+  .player .bar { padding:4px; gap:4px }
+  .player .bar>button.secondary { font-size:12px; padding:9px 6px; min-height:36px }
+  .extras>button { padding:8px 5px }
+  .extras [role=switch] span { width:23px; padding:2px }
+  .extras [role=switch] span:before { width:10px; height:10px }
+  .extras [aria-checked=true] span:before { transform:translateX(9px) }
+}
+
+.options .pad-button { position:relative; padding:10px 8px; gap:6px; min-height:40px; font-weight:normal; color:inherit }
+.options .pad-button[data-active=true] { color:#54efb4; border-color:currentColor }
+.options .dialog-footer,.controller .dialog-footer { box-shadow:0 12px #151632 }
+.pad-button svg:last-child { margin-left:auto }
+@media(max-width:380px) {
+  .pad-button svg:first-child { display:none }
+}
+.settings-divider { border:0; border-top:1px solid #464866; margin:14px 0 }
+.options .game-title,.options .hint { overflow-wrap:anywhere }
+@container (max-width: 720px) {
+  .extras>button { padding-inline:6px; gap:5px }
+}
+@container (max-width: 650px) {
+  .extras>small { font-size:0; letter-spacing:0; gap:0 }
+}
+@container (min-width: 435px) and (max-width: 545px) {
+  .extras>button { padding-inline:3px; font-size:12px; gap:4px }
+  .extras [role=switch] span { width:23px; padding:2px }
+  .extras [role=switch] span:before { width:10px; height:10px }
+  .extras [aria-checked=true] span:before { transform:translateX(9px) }
+}
+@container (max-width: 615px) {
+  .player .bar>button.secondary:is(.tools-button,.settings-button,.expand) { font-size:0; gap:0; min-width:38px; justify-content:center }
+}
+@container (max-width: 420px) {
+  .player .bar>button.secondary.pause { font-size:0; gap:0; min-width:38px; justify-content:center }
+}
+@container (max-width: 350px) {
+  .player .bar>button.secondary.restart { font-size:0; gap:0; min-width:38px; justify-content:center }
+}
+@container (max-width: 310px) {
+  .player .bar>button.secondary.eject { font-size:0; gap:0; min-width:38px; justify-content:center }
+}

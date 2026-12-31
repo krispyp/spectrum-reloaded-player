@@ -1,0 +1,138 @@
+* { box-sizing:border-box }
+body { background:#090b1c; color:#fff9ef; font-family:Arial,sans-serif }
+button { display:flex; align-items:center; gap:12px }
+main { position:relative; isolation:isolate; display:flex; align-items:center; min-height:calc(100svh - 84px); overflow:hidden }
+p { max-width:420px; line-height:1.6; color:#e1dff6; font-size:19px }
+button { margin-top:32px; background:#ffda63; border:none; padding:16px 22px; font:bold 16px Arial; border-radius:6px; cursor:pointer; gap:24px; color:#101127; box-shadow:0 4px #b9793a }
+button:hover { background:#ffe792 }
+b { font-size:21px; line-height:1 }
+dialog { width:min(90%,510px); background:#151632; padding:24px; color:inherit; border:1px solid #615790; border-radius:12px; max-height:94dvh; overscroll-behavior:contain; scroll-padding-bottom:78px }
+dialog::backdrop { background:#050619cc }
+dialog::before {
+  content:""; position:absolute; top:20px; right:24px; pointer-events:none;
+  width:2px; height:2px; background:#ffda63;
+  box-shadow:-2px 0 #bf889f,2px 0 #bf889f,0 -2px #bf889f,0 2px #bf889f,-17px 7px #9284bb,7px 13px #685790;
+}
+dialog p { font-size:16px; max-width:none }
+dialog h2 { margin:8px 0 16px; font-size:clamp(24px,5vw,32px); letter-spacing:-.04em }
+@media(max-width:760px) {
+  main { min-height:calc(100svh - 68px); align-items:start }
+  p { font-size:16px }
+  button { margin-top:22px }
+}
+a { color:#ffda63 }
+.demo-stage { position:relative }
+.demo-stage[data-border="off"] { overflow:clip }
+/* The central 256 × 192 occupies 80% of both axes at every canvas scale. */
+.demo-stage[data-border="off"] .screen canvas,
+.demo-stage[data-border="off"] > canvas:not([data-full-frame],[data-extended]) { transform:scale(1.25) }
+/* Leave the live Spectrum border exposed. A full-frame illustration has no
+   built-in margin, so fit all of it into the active picture. */
+.demo-stage[data-border="on"] > canvas:not([data-full-frame],[data-extended]) { clip-path:inset(10%) }
+.demo-stage[data-border="on"] > canvas[data-full-frame] { transform:scale(.8) }
+.display:fullscreen { display:flex; flex-direction:column; align-items:center; justify-content:center }
+.demo-stage > canvas { position:absolute; inset:0; width:100%; height:100%; pointer-events:none }
+.view-fade { position:absolute; inset:0; pointer-events:none }
+.view-fade canvas { display:block; width:100%; height:100% }
+aside output { font:14px monospace; color:#54efb4; white-space:pre }
+.bar { display:flex; align-items:center; flex-wrap:wrap; gap:12px }
+.bar button { margin:0; gap:12px }
+.secondary { background:#151632; color:#fff9ef; border:1px solid #565372; box-shadow:none }
+.secondary:hover { background:#282850 }
+.hint,aside a { font-size:14px; color:#c5c3de }
+.hint { line-height:1.5 }
+@media(max-width:760px) {
+  .hint { font-size:12px }
+}
+.player { justify-content:center; gap:5vw; padding:20px 5% }
+.player,.display:fullscreen { background:#090b1c; isolation:isolate }
+.player summary { cursor:pointer; color:#ffda63; font:bold 14px Arial }
+@media(min-width:801px) {
+  .player > div { align-self:flex-start; margin-block:auto }
+  .player aside { align-self:flex-start; margin-block:auto }
+  .player aside p { margin:12px 0; line-height:1.45 }
+  .player aside dl div { padding:9px 0 }
+}
+.player > div { width:min(60vw,90vh,880px) }
+.bar { gap:8px }
+.bar button { font-size:14px; padding:10px 14px }
+.bar > .eject { margin-right:auto }
+.bar button[data-active=true] { color:#54efb4; border-color:currentColor }
+.practice { width:min(94%,450px) }
+.practice p { font-size:15px; margin:10px 0 18px }
+.practice-option { padding:14px 0; border-top:1px solid #ffffff25 }
+.practice-option:first-of-type { margin-top:18px }
+.practice-option label { display:flex; align-items:center; gap:12px; font-weight:bold; cursor:pointer }
+.practice-option p { font-size:14px; color:#c5c3de; margin:5px 0 0; line-height:1.4 }
+.practice-option:has(input) p { margin-left:32px }
+.practice-option select { margin-top:9px }
+.practice input { flex:none }
+.practice input { accent-color:#ffda63; width:20px; height:20px; margin:0 }
+.practice select { background:#090b1c; color:inherit; width:100%; font-size:16px; padding:10px; border:1px solid #817da5; border-radius:6px }
+@media(max-width:540px) {
+  .player .bar:has(.practice) { gap:5px }
+  .bar:has(.practice) > button.secondary { padding:10px 7px; font-size:12px }
+}
+.screen { aspect-ratio:4/3; background:#000 }
+.screen > div, .screen canvas { width:100%!important; height:100%!important; image-rendering:pixelated }
+aside { width:min(25vw,305px); overflow-wrap:anywhere }
+aside h2 { font-size:clamp(32px,4vw,58px); margin:12px 0; letter-spacing:-.05em }
+aside p { font-size:16px }
+dl div { display:flex; align-items:center; border-top:1px solid #ffffff22; padding:11px 0 }
+dt { width:75px }
+dd { margin:0 }
+kbd { font-weight:bold; color:#ffdd78; font-size:15px }
+@media(max-width:800px) {
+  .player { flex-direction:column; justify-content:start }
+  .player > div,aside { width:100% }
+  .bar button { padding:12px; font-size:14px }
+  .bar button { padding:9px }
+}
+@media(max-width:540px) {
+  .demo-bar { gap:5px }
+  .demo-bar button { padding:11px 6px; font-size:12px }
+}
+
+.display { position:relative }
+.bar .expand { padding:10px }
+.pad-button[data-active=true]:after { content:""; position:absolute; right:-2px; top:-2px; width:7px; height:7px; border-radius:50%; background:#54efb4; box-shadow:0 0 7px #54efb4 }
+.pad-hint { margin-left:auto; padding-left:8px; color:#65edcc; font:bold 14px monospace; text-align:right }
+.player aside dl div:has(.pad-hint) { flex-wrap:wrap; row-gap:4px }
+.player aside dl div:has(.pad-hint) dd:first-of-type { flex:1 1 105px }
+.player dt { flex:none }
+.controller .device { margin:6px 0; font-size:13px; color:#bdb8d8; overflow-wrap:anywhere }
+.device strong { display:inline; font-size:15px; letter-spacing:0; color:#65edcc }
+.pad-settings { display:flex; gap:12px; margin:10px 0; font-size:13px; color:#dedaf9 }
+.pad-settings label { flex:1; min-width:0 }
+.controller select { padding:7px; font-size:14px; margin-top:4px }
+.pad-art { display:block; margin:12px auto 6px; width:100%; max-width:350px }
+.live-input { color:#65edcc; text-align:center; font:12px Arial; min-height:14px }
+.pad-art rect { fill:#100f29; stroke:#8882b9 }
+.pad-art text { fill:#fff; font-weight:bold }
+.pad-art [data-lit=true] rect { fill:#54efb4 }
+.pad-art [data-lit=true] text { fill:#08091c }
+.raw-pad { display:flex; flex-wrap:wrap; gap:4px; font:12px monospace }
+.raw-pad span { padding:4px; background:#282448; border-radius:4px }
+.bindings div { display:flex; align-items:center; gap:12px; border-top:1px solid #ffffff21; padding:6px; font-size:14px }
+.bindings b { min-width:70px; font: bold 14px monospace; color:#65edcc }
+.bindings kbd { margin-left:auto }
+.bindings select { margin:0 }
+.bindings [data-lit=true],.raw-pad [data-lit=true] { background:#14544f; color:white }
+.dialog-footer { display:flex; align-items:center; flex-wrap:wrap; gap:10px; position:sticky; bottom:-16px; background:#151632; border-top:1px solid #ffffff25; margin:16px 0 -12px; padding:14px 0 12px }
+dialog .dialog-footer button { margin:0; padding:10px 14px; font-size:14px; min-height:40px; justify-content:center }
+dialog .dialog-footer button:last-child { margin-left:auto; min-width:76px }
+@media(max-width:480px) {
+  .player .display .bar { gap:3px }
+  .player .display .bar > button.secondary { font-size:11px; padding:9px 4px }
+  dialog { padding:16px }
+  .dialog-footer { gap:6px }
+  dialog .dialog-footer button { padding:9px 10px; font-size:13px }
+}
+.bar button:disabled { opacity:.45; cursor:default }
+.bar .tool-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px }
+.bar .tool-grid button { width:100%; padding:14px 5px; justify-content:center }
+.bar .notice { position:absolute; z-index:3; top:56px; left:50%; transform:translateX(-50%); background:#151632; color:#54efb4; font:bold 14px Arial; padding:12px 16px; border-radius:6px; white-space:nowrap; pointer-events:none }
+@media(max-width:960px) {
+  .player .bar { gap:5px }
+  .player .bar > button.secondary { padding:10px 6px; font-size:12px; gap:5px }
+}

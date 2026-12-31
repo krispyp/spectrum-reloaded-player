@@ -1,0 +1,78 @@
+.player aside:has(.manual-intro,.play-guide) h2 {
+  font-size:clamp(24px,2.5vw,30px); line-height:1.08; margin:6px 0; text-wrap:balance;
+}
+.player .manual-intro { display:grid; gap:8px; margin:10px 0 }
+.player aside .manual-intro p,.extras .manual-intro p,
+.player aside:has(.manual-intro) > p { margin:0; font-size:14px; line-height:1.4 }
+.player aside:has(.manual-keys) dl div { padding:6px 0; font-size:14px }
+.player aside:has(.manual-keys) dl { margin-bottom:10px }
+.player .manual-intro strong,.player .manual-keys { color:#ffda63; font-size:15px }
+.player .manual-intro strong { display:block }
+.player .manual-keys { margin:12px 0 6px }
+.player .manual-keys + dl { margin-top:0 }
+.guide-topics .manual-intro { margin-top:0 }
+.enhancement-notes { margin-top:10px; border-top:1px solid #ffffff24 }
+.guide-topics .enhancement-notes { margin:0; border:0 }
+.enhancement-notes summary { padding:10px 0 }
+.player .enhancement-notes p,.player aside .play-guide .enhancement-notes p {
+  font-size:14px; line-height:1.45; margin:0 0 10px;
+}
+.player .with-guide:not([hidden]) {
+  display:flex; flex-direction:column; gap:10px;
+  height:clamp(510px,calc(100svh - 126px),690px);
+}
+.with-guide h2 { margin:0; line-height:1; font-size:clamp(32px,3.5vw,46px) }
+.guide-page code { white-space:pre-wrap }
+.with-guide > div:last-of-type { flex:1; min-height:0 }
+.play-guide { height:100%; display:flex; flex-direction:column; gap:10px }
+.play-guide .guide-page,.guide-topics,.case-panel { overflow:auto; scrollbar-color:#635b89 transparent; padding-right:5px }
+.sidebar-switch { display:flex; padding:3px; gap:3px; background:#10112b; border:1px solid #565372; border-radius:8px; margin-bottom:4px }
+.play-guide .sidebar-switch button { flex:1; justify-content:center; border-radius:5px; font-size:14px }
+.play-guide .sidebar-switch button[aria-pressed=true] { background:#ffda63; color:#101127 }
+.play-guide .case-panel {
+  padding:11px 13px; overflow-wrap:anywhere; background:#101127; border:1px solid #635b89;
+  box-shadow:inset 0 0 0 3px #191936; border-radius:9px;
+}
+.case-panel > small { color:#ffda63; letter-spacing:1.5px; text-transform:uppercase }
+.case-heading { display:flex; align-items:center; justify-content:space-between; gap:6px; margin-bottom:4px }
+.play-guide .case-heading button { font-size:14px; color:#ffda63; padding:6px 11px; border-radius:6px; border:1px solid #746647 }
+.case-heading button[aria-expanded=true] { background:#ffda63; color:#101127 }
+.case-hint { padding:10px; margin:4px 0 8px; border-left:3px solid #ffda63; background:#242039 }
+.cab-directory select { color:inherit; width:100%; margin:8px 0 0; font:inherit; font-size:14px; padding:8px; border-radius:5px; background:#242442; border:1px solid #635b89 }
+.case-panel summary { cursor:pointer; color:#ffda63; font-size:14px }
+.case-panel details[open] > p { padding-bottom:10px }
+
+.case-panel summary:hover { text-decoration:underline }
+.case-panel h3 { margin:3px 0 7px; font-size:24px; letter-spacing:-.6px }
+.case-panel small { font-size:11px; color:#c5c3de }
+.case-items { display:flex; gap:6px; flex-wrap:wrap; margin:5px 0 8px }
+.case-items span { color:#c5c3de; font-size:14px }
+.play-guide .case-items button { background:#191936; border:1px solid #565372; border-radius:7px; padding:6px 8px; font-size:14px }
+.case-items svg { color:#ffda63 }
+.case-items button[aria-pressed=true] { border-color:#54efb4; color:#54efb4 }
+.case-actions { padding:9px; margin:8px 0; background:#151632; border-left:3px solid #54efb4 }
+.case-actions code { display:block; color:#ffdd78; margin-top:4px; font-size:14px; overflow-wrap:anywhere }
+.case-panel summary { padding:8px 0 }
+
+.player aside .play-guide p { font-size:15px; line-height:1.45; margin:0 }
+.player aside .case-panel p { font-size:14px; color:#e1dff6 }
+.play-guide button {
+  margin:0; box-shadow:none; background:none; color:inherit; font-size:15px;
+  padding:9px 2px; gap:6px; border-radius:0; text-align:left;
+}
+.guide-topics button { width:100%; justify-content:space-between; border-bottom:1px solid #ffffff24 }
+.guide-topics span { color:#ffda63; font-size:20px; line-height:1 }
+.play-guide button:hover,.play-guide button:focus-visible { background:#262449; color:#ffda63 }
+.play-guide button:focus-visible { outline-offset:-2px }
+.guide-actions { display:flex; align-items:center; justify-content:space-between; color:#c5c3de; font-size:14px }
+.guide-actions button { background:#262449; padding:8px 14px; border-radius:6px; color:#ffda63 }
+.guide-page h3 { font-size:22px; margin:6px 0 14px; letter-spacing:-.5px }
+.player aside .guide-page p { margin-bottom:16px }
+.guide-page code { display:block; color:#ffdd78; font:bold 15px/1.4 monospace; margin-bottom:3px }
+@media(min-width:801px) {
+  .player .with-guide { width:min(28vw,345px) }
+  .player:has(.with-guide:not([hidden])) { gap:3vw; padding-inline:4% }
+}
+@media(max-width:800px) {
+  .player .with-guide { margin-top:16px; height:600px }
+}
