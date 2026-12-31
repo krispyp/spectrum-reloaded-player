@@ -1,2 +1,7 @@
 # Preserve upstream bytes, including source-map inputs, on every checkout.
 vendor/jsspeccy/** -text
+
+# Keep the standalone HTML and copied public files reproducible on Windows.
+/index.html text eol=lf
+/public/enhancements.svg text eol=lf
+/public/notices.txt text eol=lf
