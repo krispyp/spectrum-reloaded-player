@@ -1,8 +1,7 @@
 import { useEffect, useRef, useState } from "react"
 import { createRoot } from "react-dom/client"
-import { gamePlayers, gameTitles } from "./src/enhancements/registry"
+import { PlayTape, gameTitles } from "./src/enhancements/registry"
 import { identifyTape, type TapeProps } from "./src/tapes/identifyTape"
-import { Player } from "./src/controls/Player"
 import "./src/styles/player-base.css"
 import "./src/styles/console.css"
 import "./player.css"
@@ -43,10 +42,7 @@ function PlayerApp() {
     }
   }
 
-  if (playing) {
-    const Tape = (playing.identity && gamePlayers.get(playing.identity)) || Player
-    return <Tape {...playing} close={()=>setPlaying(undefined)}/>
-  }
+  if (playing) return <PlayTape {...playing} close={()=>setPlaying(undefined)}/>
 
   return <main className="loader">
     <section>

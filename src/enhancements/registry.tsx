@@ -16,6 +16,11 @@ export const gamePlayers = new Map<string, ComponentType<TapeProps>>()
 export const gameTitles = new Map<string,string>()
 export const gameProfiles = new Map<string,GameProfile>()
 
+export function PlayTape(props: TapeProps) {
+  const TapePlayer = (props.identity && gamePlayers.get(props.identity)) || Player
+  return <TapePlayer {...props}/>
+}
+
 export function registerGuide(guide: GameGuide, play: ComponentType<TapeProps> =
   props => <Player {...props} guide={guide}/>) {
   const hashes = new Set(guide.fingerprints)
