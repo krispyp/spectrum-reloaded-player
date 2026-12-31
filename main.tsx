@@ -65,7 +65,11 @@ function PlayerApp() {
       </>}
       {error && <p role="alert">{error}</p>}
     </section>
-    <footer>Powered by JSSpeccy 3 · <a href="/jsspeccy/COPYING">GPLv3</a> · <a href="/notices.txt">Third-party notices</a></footer>
+    <footer>
+      © 2026 krispyp · JSSpeccy 3 by Matt Westcott<br/>
+      You may redistribute and modify the Player under <a href="/jsspeccy/COPYING">GPLv3 only</a>.
+      {" "}No warranty. <a href="/notices.txt">Third-party notices</a>
+    </footer>
   </main>
 }
 

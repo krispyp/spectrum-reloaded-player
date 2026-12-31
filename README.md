@@ -43,6 +43,10 @@ Run `npm run test:unit` and `npm run build` after setup. Use `npm run preview` t
 
 Start with the [example presentation](examples/signal-peak/index.ts), then see [how to register a release](docs/enhancements.md#connect-a-real-tape) and [how to test a contribution](CONTRIBUTING.md).
 
-## Credits and release status
+## Licence and credits
 
-JSSpeccy 3.2 is by Matt Westcott. See the [GPLv3 text](vendor/jsspeccy/COPYING), [emulator changes and rebuild instructions](EMULATOR.md) and [third-party notices](public/notices.txt). Distribution terms for the complete player and enhanced assets remain under review.
+Copyright © 2026 [krispyp](https://github.com/krispyp). You may use, modify and redistribute the Player code under the [GNU General Public License version 3 only](LICENSE.txt) (`GPL-3.0-only`). This includes the enhancement framework, game-specific code, build scripts and Signal Peak example code. The software comes without warranty.
+
+JSSpeccy 3.2 is by Matt Westcott and is licensed under [GPLv3](vendor/jsspeccy/COPYING). See [emulator changes and rebuild instructions](EMULATOR.md) and [third-party notices](public/notices.txt).
+
+The code licence grants no separate rights to third-party games, firmware, artwork or recordings. Redistribution of enhancement assets is still under review.

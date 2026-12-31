@@ -1,10 +1,17 @@
 Spectrum Reloaded Player
+Copyright (c) 2026 krispyp (https://github.com/krispyp)
+
+You may redistribute and modify the Player code under the GNU General
+Public License, version 3 only (GPL-3.0-only). It comes without warranty.
+Read the full terms in LICENSE.txt in the source or /jsspeccy/COPYING
+in the running Player. Third-party credits and terms follow.
+
 JSSpeccy 3.2 by Matt Westcott, GNU GPL version 3, without warranty.
 Upstream source: https://github.com/gasman/jsspeccy3/tree/v3.2
 Licence: /jsspeccy/COPYING
 Bundled dependency credits: /jsspeccy/jsspeccy.js.LICENSE.txt
 
-Spectrum Reloaded changes, 16?26 December 2026
+Spectrum Reloaded changes, 16–26 December 2026
 Restricted to Spectrum 48K and 128K, removed the debug map reference,
 added frame and sound hooks, keyboard and controller input mixing,
 practice controls, checkpoints and an optional 48K loader correction.

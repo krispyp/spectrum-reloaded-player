@@ -8,6 +8,10 @@ Include the browser and operating system, model, tape format, edition, steps to 
 
 Keep game files, ROMs, saves, screenshots containing private information and raw issue captures out of public reports. The player's issue capture can contain recent screen frames, inputs and memory. Start with written steps and a fingerprint.
 
+## Licensing code contributions
+
+Please contribute only code you have the right to share under the [GNU General Public License version 3 only](LICENSE.txt). Keep existing copyright notices and identify any third-party sources and their terms.
+
 ## Change the player
 
 | Task | Start here |
