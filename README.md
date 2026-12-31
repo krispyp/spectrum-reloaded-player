@@ -1,25 +1,48 @@
-﻿# Spectrum Reloaded Player
+# Spectrum Reloaded Player
 
-Play ZX Spectrum tapes in a browser. Choose a local TAP, TZX or ZIP file. Recognised editions of Scuba Dive, Manic Miner, Sherlock and Buck Rogers can switch between original and enhanced views while the game runs. Games are not included.
+Play ZX Spectrum tapes in a browser and switch between the original display and new artwork while the same program keeps running. The player uses JSSpeccy 3.2 for 48K and 128K emulation. Your tape stays on your device.
 
-## Run locally
+[Setup and troubleshooting](docs/setup.md) · [Build an enhancement](docs/enhancements.md) · [Contributing](CONTRIBUTING.md) · [Emulator source](EMULATOR.md)
 
-Use Windows PowerShell with Node.js 24, npm and tar.exe. In the repository root, run
+![Signal Peak running in the player with a lit mountain beacon and the controls alongside](docs/signal-peak.png)
 
-~~~powershell
+## Start playing
+
+On Windows, install Node.js 24 with npm and make sure `tar.exe` is available. Open PowerShell in the repository root and run
+
+```powershell
 npm ci
 .\scripts\setup-emulator.ps1
 npm run dev
-~~~
+```
 
-Open [localhost:5174](http://localhost:5174/) and select **Load tape**. Settings and saved progress belong to this browser and origin.
+Open [localhost:5174](http://localhost:5174/) and select **Load tape**. Choose a TAP, TZX or ZIP from your collection. If a ZIP contains several tapes, choose one from the list.
 
-## Build and test
+**No game handy?** Open [Signal Peak](http://localhost:5174/examples/signal-peak/) on the development server. Press **Start example**, then hold Space to light a mountain beacon. Turn **Graphics** off to see the BASIC program underneath. The [walkthrough](docs/enhancements.md) shows how it works.
 
-Run `npm run test:unit`, then `npm run build`. Preview the production output with `npm run preview` at [localhost:4174](http://localhost:4174/).
+## What changes during play?
 
-See [Emulator source and licences](EMULATOR.md) to compile JSSpeccy from the included sources. See [third-party notices](public/notices.txt) for credits.
+- **Original** shows the Spectrum picture. **Original+** smooths its edges. Choose between them in **Settings → Graphics**.
+- **Enhanced** adds a presentation designed for a specific release. Use the **Graphics** switch below the screen to return to your chosen base view. Sound and music have independent switches where available.
+- **Tools** lets you save and restore progress. Settings and saves are local to the browser profile and origin. Clearing site data can remove them.
 
-## Development status
+### Supported enhancements
 
-This is a local development candidate. Distribution terms for the complete player and enhanced assets remain under review.
+| Game | Try this | Source |
+| --- | --- | --- |
+| Scuba Dive | Dive below the surface and watch the reef change with depth. | [Diving and marine life](src/enhancements/scuba-dive/) |
+| Manic Miner | Switch views in a cavern and compare the moving guardians. | [Cavern renderer](src/enhancements/manic-miner/) |
+| Buck Rogers: Planet of Zoom | Fly through a gate and listen to the changing soundtrack. | [Flight and sound](src/enhancements/buck-rogers/) |
+| Sherlock | Move between rooms and follow the Casebook alongside the game. | [Illustrations and Casebook](src/enhancements/sherlock/) |
+
+Recognition uses the exact TAP contents. A different release or a TZX can still play through the standard emulator. Renaming a file cannot enable an enhancement. No commercial game files are included.
+
+## Development
+
+Run `npm run test:unit` and `npm run build` after setup. Use `npm run preview` to try the production build on [localhost:4174](http://localhost:4174/). The tutorial is available only on the development server.
+
+Start with the [example presentation](examples/signal-peak/index.ts), then see [how to register a release](docs/enhancements.md#connect-a-real-tape) and [how to test a contribution](CONTRIBUTING.md).
+
+## Credits and release status
+
+JSSpeccy 3.2 is by Matt Westcott. See the [GPLv3 text](vendor/jsspeccy/COPYING), [emulator changes and rebuild instructions](EMULATOR.md) and [third-party notices](public/notices.txt). Distribution terms for the complete player and enhanced assets remain under review.
